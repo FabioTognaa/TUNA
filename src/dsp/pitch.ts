@@ -187,7 +187,7 @@ export class PitchDetector {
     }
     const det = sw * sxx - sx * sx;
     const slope = good.length >= 3 && det > 0 ? (sw * sxy - sx * sy) / det : 0;
-    const maxSlope = 6e-4 * hz * hz; // generous physical range of B for guitar strings
+    const maxSlope = 6e-4 * hz * hz; // upper bound for B, so that noise cannot bend the fit
     const clamped = Math.min(maxSlope, Math.max(0, slope));
     // Evaluated at n = 1: the frequency of the real first partial.
     return Math.sqrt(sy / sw + clamped * (1 - sx / sw));
