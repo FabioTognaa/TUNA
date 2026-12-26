@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#352879" />
+    <link rel="icon" href="./icon.png" />
+    <title>TUNA</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app" data-state="idle">
+      <button id="key" type="button" aria-haspopup="dialog">
+        <span id="key-name">E</span> STANDARD
+        <svg viewBox="0 0 7 4" width="14" height="8" aria-hidden="true"><path d="M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z" /></svg>
+      </button>
+
+      <section id="display">
+        <p id="which"></p>
+        <p id="note" aria-hidden="true"></p>
+        <div id="meter-box"><canvas id="meter" role="img" aria-label="Distanza dalla nota, da -50 a +50 cent"></canvas></div>
+        <p id="cents"></p>
+        <p id="hint" role="status"></p>
+        <button id="start" type="button" hidden>START</button>
+      </section>
+
+      <section id="controls">
+        <div id="strings" role="group" aria-label="Corde, dalla sesta alla prima"></div>
+        <button id="auto" type="button" aria-pressed="true">AUTO</button>
+      </section>
+    </main>
+
+    <dialog id="picker" aria-label="Scegli l'accordatura">
+      <div id="keys"></div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

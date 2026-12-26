@@ -1,0 +1,127 @@
+@import '@fontsource/press-start-2p/latin-400.css';
+
+/* Colours of a 1982 home computer: a deep blue screen inside a lighter border.
+   The border turns green when the string is in tune. */
+:root {
+  --screen: #352879;
+  --border: #6c5eb5;
+  --dim: #a79be8;
+  --text: #ffffff;
+  --off: #f7e36b;
+  --good: #a8f08c;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; overflow: hidden; background: var(--border); }
+
+body {
+  color: var(--text);
+  font: 16px/1.5 'Press Start 2P', monospace;
+  -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  height: 100%;
+  border: solid var(--border);
+  border-width: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: var(--screen);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  --signal: var(--dim);
+}
+#app[data-state='off'] { --signal: var(--off); }
+#app[data-state='good'] { --signal: var(--good); border-color: var(--good); }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 48px;
+  cursor: pointer;
+}
+button:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; }
+
+#key { padding: 0 16px; display: flex; align-items: center; gap: 12px; }
+#key-name { color: var(--screen); background: var(--text); padding: 6px 4px 4px 6px; }
+#key svg { fill: currentColor; }
+
+#display { width: 100%; text-align: center; }
+#which { font-size: 16px; color: var(--dim); min-height: 24px; }
+#note {
+  font-size: clamp(64px, min(36vw, 20vh), 160px);
+  line-height: 1.3;
+  color: var(--text);
+  padding-left: 0.12em; /* the font has empty space on the right of each glyph */
+}
+#note small { font-size: 0.5em; }
+[data-state='good'] #note { color: var(--good); }
+[data-state='idle'] #note { color: var(--border); }
+.held #note, .held #meter, .held #cents { opacity: 0.6; }
+
+#meter-box { width: 100%; display: flex; justify-content: center; }
+#meter { image-rendering: pixelated; color: var(--signal); }
+#cents { font-size: 32px; line-height: 1.5; min-height: 48px; margin-top: 12px; color: var(--signal); }
+#cents small { font-size: 16px; }
+#hint { min-height: 48px; color: var(--signal); display: grid; place-items: center; }
+#start { background: var(--text); color: var(--screen); padding: 0 24px; }
+
+#controls { width: 100%; max-width: 480px; display: grid; gap: 12px; justify-items: center; }
+#strings { width: 100%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+#strings button { height: 64px; display: grid; grid-template-rows: 24px 8px; place-content: center; justify-items: center; gap: 8px; }
+#strings i { display: block; width: 24px; margin-bottom: auto; background: var(--dim); }
+#strings .heard { color: var(--signal); }
+#strings .heard i { background: var(--signal); }
+#strings [aria-pressed='true'], #auto[aria-pressed='true'], #keys [aria-pressed='true'] {
+  background: var(--text);
+  color: var(--screen);
+}
+#strings [aria-pressed='true'] i { background: var(--screen); }
+#auto { padding: 0 20px; border: 4px solid var(--border); }
+#auto[aria-pressed='true'] { border-color: var(--text); }
+
+#picker {
+  margin: auto;
+  width: min(100vw - 48px, 400px);
+  border: 4px solid var(--text);
+  border-radius: 0;
+  padding: 12px;
+  background: var(--screen);
+  color: var(--text);
+}
+#picker::backdrop { background: #1b1440cc; }
+#keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+#keys button { height: 72px; display: grid; place-content: center; justify-items: center; gap: 8px; }
+#keys small { font-size: 16px; line-height: 1; color: var(--dim); }
+#keys [aria-pressed='true'] small { color: var(--screen); }
+
+@media (max-height: 600px) and (orientation: portrait) {
+  #app { padding: 4px 8px; gap: 4px; }
+  #cents { margin-top: 0; }
+}
+
+/* Short screens and landscape: note on the left, meter on the right. */
+@media (max-height: 520px) and (orientation: landscape) {
+  #app { padding: 4px 12px; gap: 4px; }
+  #display { display: grid; grid-template-columns: 1fr 1.6fr; align-items: center; }
+  #which { grid-column: 1; align-self: end; }
+  #note { grid-column: 1; grid-row: 2 / span 2; }
+  #meter-box { grid-column: 2; grid-row: 1 / span 2; }
+  #cents { grid-column: 2; margin: 0; }
+  #hint, #start { grid-column: 2; justify-self: center; }
+  #controls { max-width: none; grid-template-columns: 1fr auto; align-items: center; }
+  #strings button { height: 48px; }
+}

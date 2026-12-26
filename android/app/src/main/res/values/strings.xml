@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TUNA</string>
+    <string name="title_activity_main">TUNA</string>
+    <string name="package_name">com.fabiotognaa.tuna</string>
+    <string name="custom_url_scheme">com.fabiotognaa.tuna</string>
+</resources>
