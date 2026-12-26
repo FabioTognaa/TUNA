@@ -7,8 +7,6 @@ export interface Reading {
   cents: number;
   hz: number;
   inTune: boolean;
-  /** False while the last value is held after the note has died away. */
-  live: boolean;
 }
 
 const HISTORY = 5;
@@ -58,10 +56,10 @@ export class Tracker {
     if (hz === null) {
       if (now - this.lastSeen > HOLD_MS) this.reset();
       this.goodSince = null;
-      return this.reading(false);
+      return this.reading();
     }
     this.lastSeen = now;
-    if (!this.accept(Math.log2(hz))) return this.reading(true);
+    if (!this.accept(Math.log2(hz))) return this.reading();
 
     const target = median(this.history);
     const diff = this.smooth === null ? Infinity : Math.abs(target - this.smooth) * 1200;
@@ -72,7 +70,7 @@ export class Tracker {
     const f = 2 ** this.smooth;
     this.string = this.selected ?? this.nearest(f);
     this.settle(Math.abs(centsBetween(f, this.tuning.strings[this.string].hz)), now);
-    return this.reading(true);
+    return this.reading();
   }
 
   /** A jump must be confirmed by a second frame, so single glitches are ignored. */
@@ -119,10 +117,10 @@ export class Tracker {
     }
   }
 
-  private reading(live: boolean): Reading | null {
+  private reading(): Reading | null {
     if (this.smooth === null || this.string === null) return null;
     const hz = 2 ** this.smooth;
     const cents = centsBetween(hz, this.tuning.strings[this.string].hz);
-    return { string: this.string, cents, hz, inTune: this.inTune, live };
+    return { string: this.string, cents, hz, inTune: this.inTune };
   }
 }

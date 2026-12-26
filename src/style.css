@@ -1,14 +1,13 @@
 @import '@fontsource/press-start-2p/latin-400.css';
 
 /* Colours of a 1982 home computer: a deep blue screen inside a lighter border.
-   The border turns green when the string is in tune. */
+   They never change while tuning: only position and text do. */
 :root {
   --screen: #352879;
   --border: #6c5eb5;
   --dim: #a79be8;
   --text: #ffffff;
-  --off: #f7e36b;
-  --good: #a8f08c;
+  --signal: #f7e36b;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -38,10 +37,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  --signal: var(--dim);
 }
-#app[data-state='off'] { --signal: var(--off); }
-#app[data-state='good'] { --signal: var(--good); border-color: var(--good); }
 
 button {
   font: inherit;
@@ -68,9 +64,6 @@ button:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; }
   padding-left: 0.12em; /* the font has empty space on the right of each glyph */
 }
 #note small { font-size: 0.5em; }
-[data-state='good'] #note { color: var(--good); }
-[data-state='idle'] #note { color: var(--border); }
-.held #note, .held #meter, .held #cents { opacity: 0.6; }
 
 #meter-box { width: 100%; display: flex; justify-content: center; }
 #meter { image-rendering: pixelated; color: var(--signal); }
@@ -83,8 +76,6 @@ button:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; }
 #strings { width: 100%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 #strings button { height: 64px; display: grid; grid-template-rows: 24px 8px; place-content: center; justify-items: center; gap: 8px; }
 #strings i { display: block; width: 24px; margin-bottom: auto; background: var(--dim); }
-#strings .heard { color: var(--signal); }
-#strings .heard i { background: var(--signal); }
 #strings [aria-pressed='true'], #auto[aria-pressed='true'], #keys [aria-pressed='true'] {
   background: var(--text);
   color: var(--screen);

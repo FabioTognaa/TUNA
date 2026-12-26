@@ -56,7 +56,7 @@ describe('tracker', () => {
   it('holds the last value briefly, then clears', () => {
     const t = new Tracker(DEFAULT_TUNING);
     feed(t, 110, 10);
-    expect(t.update(null, 500)).toMatchObject({ string: 1, live: false });
+    expect(t.update(null, 500)).toMatchObject({ string: 1 });
     expect(t.update(null, 2500)).toBeNull();
   });
 });

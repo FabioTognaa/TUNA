@@ -5,7 +5,6 @@ import { Meter } from './meter';
 import { DEFAULT_TUNING, TUNINGS } from './tunings';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const app = $('app');
 const picker = $<HTMLDialogElement>('picker');
 const startButton = $<HTMLButtonElement>('start');
 const meter = new Meter($<HTMLCanvasElement>('meter'));
@@ -84,9 +83,6 @@ function render(reading: Reading | null): void {
   const target = string === null ? null : tuning.strings[string];
   const cents = reading ? Math.round(reading.cents) : 0;
 
-  app.dataset.state = !reading ? 'idle' : reading.inTune ? 'good' : 'off';
-  app.classList.toggle('held', reading !== null && !reading.live);
-
   const note = $('note');
   const name = target?.name ?? '-';
   if (note.dataset.name !== name) {
@@ -112,7 +108,6 @@ function render(reading: Reading | null): void {
     }
   }
   setText($('hint'), message || hint(reading));
-  stringButtons.forEach((b, i) => b.classList.toggle('heard', reading?.string === i));
   meter.draw(reading);
 }
 
