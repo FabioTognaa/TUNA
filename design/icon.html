@@ -1,0 +1,59 @@
+<!-- Source of the app icon: a low-poly guitar pick in the style of late 90s consoles.
+     Serve this folder with three installed next to it (npm i three).
+     ?m=fg and ?m=bg give the two Android layers. -->
+<body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const mode = new URLSearchParams(location.search).get('m'), N = 1024;
+const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(N, N); document.body.append(renderer.domElement);
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(28, 1, .1, 100);
+camera.position.z = mode === 'fg' ? 13.4 : 9.2;
+
+if (mode !== 'fg') { // four-corner gradient, like a gouraud-shaded quad
+  const g = new T.PlaneGeometry(2, 2);
+  g.setAttribute('color', new T.Float32BufferAttribute([.55,.25,.95, .35,.12,.80, .13,.05,.45, .20,.04,.42], 3));
+  const quad = new T.Mesh(g, new T.ShaderMaterial({ depthTest: false, depthWrite: false,
+    vertexShader: 'attribute vec3 color;varying vec3 c;void main(){c=color;gl_Position=vec4(position.xy,1.,1.);}',
+    fragmentShader: 'varying vec3 c;void main(){gl_FragColor=vec4(c,1.);}' }));
+  quad.frustumCulled = false; quad.renderOrder = -1; scene.add(quad);
+}
+
+if (mode !== 'bg') {
+  scene.add(new T.AmbientLight(0xbbaaff, .9));
+  const key = new T.DirectionalLight(0xffffff, 2.6); key.position.set(-3, 4, 5); scene.add(key);
+  const rim = new T.DirectionalLight(0xff55cc, 2.2); rim.position.set(5, -2, 1); scene.add(rim);
+
+  // Outline of a pick, sampled in few points so that the facets show.
+  const s = new T.Shape();
+  s.moveTo(0, -1.95);
+  s.bezierCurveTo(.5, -1.95, 1.72, .35, 1.72, .95);
+  s.bezierCurveTo(1.72, 1.5, .8, 1.62, 0, 1.62);
+  s.bezierCurveTo(-.8, 1.62, -1.72, 1.5, -1.72, .95);
+  s.bezierCurveTo(-1.72, .35, -.5, -1.95, 0, -1.95);
+  const outline = s.getPoints(5).slice(0, -1);
+
+  // Lofted rings: side wall, bevel, slightly domed face. [inset scale, z]
+  const rings = [[.80, -.42], [1, -.24], [1, .24], [.80, .42], [.45, .52], [0, .55]];
+  const lo = new T.Color('#ff3d00'), hi = new T.Color('#ffd000'), side = new T.Color('#d81b00');
+  const at = (ring, i) => { const [k, z] = rings[ring], p = outline[i % outline.length]; return [p.x * k, p.y * k, z]; };
+  const pos = [], col = [];
+  const put = (ring, i, wall) => {
+    const p = at(ring, i), c = wall ? side : lo.clone().lerp(hi, (p[1] + 1.95) / 3.57);
+    pos.push(...p); col.push(c.r, c.g, c.b);
+  };
+  for (let r = 0; r < rings.length - 1; r++) for (let i = 0; i < outline.length; i++) {
+    const wall = r < 2;
+    for (const [a, b] of [[0, 0], [0, 1], [1, 0], [0, 1], [1, 1], [1, 0]]) put(r + a, i + b, wall);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  const pick = new T.Mesh(g, new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, shininess: 28, specular: 0x886644 }));
+  pick.rotation.set(-.2, .5, .1); pick.position.set(0, .1, 0);
+  scene.add(pick);
+}
+renderer.render(scene, camera); document.title = 'ok';
+</script>

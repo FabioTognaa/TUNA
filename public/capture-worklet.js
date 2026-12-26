@@ -1,0 +1,22 @@
+class Capture extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.block = new Float32Array(1024);
+    this.length = 0;
+  }
+
+  process([input]) {
+    const samples = input[0];
+    if (samples) {
+      this.block.set(samples, this.length);
+      this.length += samples.length;
+      if (this.length === this.block.length) {
+        this.port.postMessage(this.block);
+        this.length = 0;
+      }
+    }
+    return true;
+  }
+}
+
+registerProcessor('capture', Capture);
