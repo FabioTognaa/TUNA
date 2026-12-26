@@ -84,6 +84,7 @@ function render(reading: Reading | null): void {
   const cents = reading ? Math.round(reading.cents) : 0;
 
   const note = $('note');
+  note.classList.toggle('good', reading?.inTune ?? false);
   const name = target?.name ?? '-';
   if (note.dataset.name !== name) {
     note.dataset.name = name;

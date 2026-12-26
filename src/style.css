@@ -1,13 +1,14 @@
 @import '@fontsource/press-start-2p/latin-400.css';
 
 /* Colours of a 1982 home computer: a deep blue screen inside a lighter border.
-   They never change while tuning: only position and text do. */
+   While tuning only the note changes colour: green when the string is in tune. */
 :root {
   --screen: #352879;
   --border: #6c5eb5;
   --dim: #a79be8;
   --text: #ffffff;
   --signal: #f7e36b;
+  --good: #a8f08c;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -63,6 +64,7 @@ button:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; }
   color: var(--text);
   padding-left: 0.12em; /* the font has empty space on the right of each glyph */
 }
+#note.good { color: var(--good); }
 #note small { font-size: 0.5em; }
 
 #meter-box { width: 100%; display: flex; justify-content: center; }
