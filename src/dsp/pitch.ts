@@ -18,6 +18,12 @@ export interface Pitch {
   clarity: number;
 }
 
+/** A maximum of the NSDF, interpolated between samples. */
+interface Peak {
+  lag: number;
+  height: number;
+}
+
 const MIN_HZ = 44;
 const MAX_HZ = 700;
 const TARGET_RATE = 24000;
@@ -26,6 +32,10 @@ const LOWPASS_HZ = 2000;
 const HIGHPASS_HZ = 30;
 
 const PEAK_RATIO = 0.92;
+// A real period repeats at least as well as its multiples. When the 2nd or 3rd
+// partial dominates, the wrong period leaves a residue that its multiple does not.
+const RESIDUE_RATIO = 1.5;
+const RESIDUE_FLOOR = 0.0002; // interpolation error on nearly perfect signals
 const MIN_CLARITY = 0.85;
 const MIN_RMS = 0.0004; // about -68 dBFS
 
@@ -150,10 +160,37 @@ export class PitchDetector {
     const p = peaks.find((q) => n[q] >= PEAK_RATIO * highest);
     if (p === undefined) return null;
 
-    const [a, b, c] = [n[p - 1], n[p], n[p + 1]];
+    let period = this.peak(p);
+    for (let longer = this.longer(period); longer; longer = this.longer(period)) period = longer;
+    return { hz: this.rate / period.lag, clarity: Math.min(1, period.height) };
+  }
+
+  /** Vertex of the parabola through the NSDF maximum at p. */
+  private peak(p: number): Peak {
+    const [a, b, c] = [this.nsdf[p - 1], this.nsdf[p], this.nsdf[p + 1]];
     const curve = a - 2 * b + c;
     const shift = curve < 0 ? (0.5 * (a - c)) / curve : 0;
-    return { hz: this.rate / (p + shift), clarity: Math.min(1, b - 0.25 * (a - c) * shift) };
+    return { lag: p + shift, height: b - 0.25 * (a - c) * shift };
+  }
+
+  /** The multiple of this period that explains the signal clearly better, if any. */
+  private longer({ lag, height }: Peak): Peak | null {
+    let best: Peak | null = null;
+    for (const k of [2, 3]) {
+      const reach = Math.max(2, Math.round(0.02 * k * lag));
+      const from = Math.round(k * lag) - reach;
+      const to = from + 2 * reach;
+      if (to > this.maxLag) break;
+      let p = from;
+      for (let i = from; i <= to; i++) if (this.nsdf[i] > this.nsdf[p]) p = i;
+      if (p === from || p === to) continue; // a slope, not a peak
+      const candidate = this.peak(p);
+      if (
+        1 - height > RESIDUE_RATIO * (1 - candidate.height) + RESIDUE_FLOOR &&
+        (!best || candidate.height > best.height)
+      ) best = candidate;
+    }
+    return best;
   }
 
   private refine(hz: number): number {

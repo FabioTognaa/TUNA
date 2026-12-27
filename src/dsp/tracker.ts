@@ -11,6 +11,9 @@ export interface Reading {
 
 const HISTORY = 5;
 const JUMP_CENTS = 60;
+// No two open strings are an octave apart: such a jump is more likely the 2nd
+// partial outliving the fundamental, so it must last longer to be believed.
+const OCTAVE_FRAMES = 24; // ~0.5 s
 const HOLD_MS = 1500;
 const ENTER_CENTS = 2; // to become "in tune"...
 const EXIT_CENTS = 4; // ...and to stop being so
@@ -73,12 +76,16 @@ export class Tracker {
     return this.reading();
   }
 
-  /** A jump must be confirmed by a second frame, so single glitches are ignored. */
+  /** A jump must be confirmed by a second frame, or by many if it is an octave up. */
   private accept(value: number): boolean {
     const far = (a: number, b: number) => Math.abs(a - b) * 1200 > JUMP_CENTS;
     if (this.history.length > 0 && far(value, median(this.history))) {
       if (this.outliers.length === 0 || far(value, this.outliers[0])) {
         this.outliers = [value];
+        return false;
+      }
+      if (!far(value - 1, median(this.history)) && this.outliers.length < OCTAVE_FRAMES) {
+        this.outliers.push(value);
         return false;
       }
       this.history = [this.outliers[0]];

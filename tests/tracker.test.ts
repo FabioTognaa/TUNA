@@ -53,6 +53,13 @@ describe('tracker', () => {
     feed(t, 110, 3, 240);
     expect(feed(t, 196, 3, 320)!.string).toBe(3);
   });
+  it('does not mistake a lingering octave for another string', () => {
+    const eb = TUNINGS.find((t) => t.key === 'Eb')!;
+    const t = new Tracker(eb);
+    feed(t, eb.strings[0].hz, 10);
+    expect(feed(t, 2 * eb.strings[0].hz, 15, 210)!).toMatchObject({ string: 0 });
+    expect(feed(t, 2 * eb.strings[0].hz, 30, 525)!.cents).toBeGreaterThan(100); // real after all
+  });
   it('holds the last value briefly, then clears', () => {
     const t = new Tracker(DEFAULT_TUNING);
     feed(t, 110, 10);
