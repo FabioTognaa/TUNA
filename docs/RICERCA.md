@@ -66,7 +66,7 @@ Questi testi non erano scaricabili durante la ricerca. Quello che TUNA ne usa vi
 | Microfoni che tagliano i bassi | Il periodo si ricava da tutte le armoniche, quindi la fondamentale può mancare |
 | Corde rigide che fanno leggere troppo alto | Regressione di `(f_m/m)²` su `m²` nelle prime 6 armoniche: separa `f0` da `B` |
 | Armoniche deboli per il punto di pizzico | Ogni armonica pesa in base alla sua ampiezza |
-| Filtri per la voce del telefono | Sorgente `UNPROCESSED` su Android, modalità `.measurement` su iOS |
+| Filtri per la voce del telefono | Sorgente `UNPROCESSED` su Android |
 | Lettura che trema | Mediana di 5 letture e filtro che rallenta solo quando la nota è ferma |
 | Quando dire "accordata" | Entro ±2 cent per 250 ms, vicino al limite dell'udito; si spegne oltre ±4 |
 

@@ -2,17 +2,15 @@
 
 # TUNA
 
-Accordatore per chitarra in pixel art, per Android e iOS. Funziona offline.
+Accordatore per chitarra in pixel art, per Android. Funziona offline.
 
 ## Download
 
 - **[Android (APK)](https://github.com/FabioTognaa/TUNA/releases/latest/download/TUNA.apk)**
 - [Tutte le release](https://github.com/FabioTognaa/TUNA/releases)
-- **[iOS (IPA non firmato)](https://github.com/FabioTognaa/TUNA/actions/runs/52015282826/artifacts/17938487006)**: serve l'accesso a GitHub e scade il 2027-03-26
 - [Tutte le build](https://github.com/FabioTognaa/TUNA/actions/workflows/build.yml), dalla più recente
 
 **Android:** apri `TUNA.apk`. Se l'aggiornamento viene rifiutato, disinstalla prima la versione precedente.
-**iOS:** estrai lo zip e firma l'IPA con [Sideloadly](https://sideloadly.io) o [AltStore](https://altstore.io). Con un Apple ID gratuito la firma dura 7 giorni.
 
 ## Uso
 
@@ -26,7 +24,7 @@ Accordatore per chitarra in pixel art, per Android e iOS. Funziona offline.
 npm ci
 npm run dev    # nel browser
 npm test
-npm run sync   # aggiorna i progetti android/ e ios/
+npm run sync   # aggiorna il progetto android/
 ```
 
 Algoritmo e fonti: [docs/RICERCA.md](docs/RICERCA.md)
