@@ -12,6 +12,7 @@ Errore peggiore di ogni singola lettura, su corde sintetiche: 72 corde (12 accor
 | Segnale pulito, 44,1 kHz | 0,09 cent |
 | Fondamentale quasi assente (3%) | 0,15 cent |
 | Seconda armonica dominante | 0,25 cent |
+| Seconda armonica 30 dB sopra la fondamentale | 0,61 cent |
 | Suono debole | 0,28 cent |
 | Corde molto rigide (B = 3·10⁻⁴) | 0,35 cent |
 | Rumore a -25 dB | 1,01 cent |
@@ -61,6 +62,7 @@ Questi testi non erano scaricabili durante la ricerca. Quello che TUNA ne usa vi
 | Problema | Scelta |
 | --- | --- |
 | Errori d'ottava | Autocorrelazione normalizzata (NSDF); vince il primo picco alto almeno il 92% del massimo |
+| Seconda armonica molto più forte della fondamentale (misurato su un Mi♭ basso reale) | Se il segnale si ripete nettamente meglio dopo 2 o 3 periodi che dopo uno, vince il periodo lungo; inoltre un salto d'ottava verso l'alto deve durare circa 0,5 s |
 | Microfoni che tagliano i bassi | Il periodo si ricava da tutte le armoniche, quindi la fondamentale può mancare |
 | Corde rigide che fanno leggere troppo alto | Regressione di `(f_m/m)²` su `m²` nelle prime 6 armoniche: separa `f0` da `B` |
 | Armoniche deboli per il punto di pizzico | Ogni armonica pesa in base alla sua ampiezza |
