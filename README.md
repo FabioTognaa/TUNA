@@ -2,10 +2,6 @@
   <img src="design/icon.png" width="96" alt="TUNA logo">
 </p>
 
-<p align="center">
-  <img src="design/screenshot.jpg" width="260" alt="TUNA tuning the fourth string, D">
-</p>
-
 # TUNA
 
 I recently resumed playing guitar, so I developed with Claude this minimal tuner, only for Android devices.
@@ -13,6 +9,10 @@ It basically allows you to tune to any semitone you like.
 
 ### Disclaimer
 This app has been designed only for my personal use, so you won't find any tuner other than the 6-string guitar one, or any other useless stuff like ads or weird courses...
+
+<p align="center">
+  <img src="design/screenshot.jpg" width="260" alt="TUNA tuning the fourth string, D">
+</p>
 
 ## Download
 - **[Android (APK)](https://github.com/FabioTognaa/TUNA/releases/latest/download/TUNA.apk)**
