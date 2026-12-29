@@ -9,25 +9,25 @@
 # TUNA
 
 I recently resumed playing guitar, so I developed with Claude this minimal tuner, only for Android devices.
-It basically allows the user to tune to any semithone you prefer.
+It basically allows you to tune to any semitone you like.
 
 ### Disclaimer
-This app has been designed only for my personal use, so you wont't fin any other tuner than the 6-string guitar one, or any other useless stuff like ads or weird courses...
+This app has been designed only for my personal use, so you won't find any tuner other than the 6-string guitar one, or any other useless stuff like ads or weird courses...
 
 ## Download
 - **[Android (APK)](https://github.com/FabioTognaa/TUNA/releases/latest/download/TUNA.apk)**
 - [All releases](https://github.com/FabioTognaa/TUNA/releases)
-- [All builds](https://github.com/FabioTognaa/TUNA/actions/workflows/build.yml), from most recently
+- [All builds](https://github.com/FabioTognaa/TUNA/actions/workflows/build.yml), newest first
 
-**Android:** open `TUNA.apk`. If the update is refused, then unistall the previous version firsr.
+**Android:** open `TUNA.apk`. If the update is refused, uninstall the previous version first.
 
 ## Development
 
 ```sh
 npm ci
-npm run dev    # nel browser
+npm run dev    # in the browser
 npm test
-npm run sync   # aggiorna il progetto android/
+npm run sync   # updates the android/ project
 ```
 
-Algorithm  and resources: [docs/RICERCA.md](docs/RICERCA.md)
+Algorithm and resources: [docs/RICERCA.md](docs/RICERCA.md)
