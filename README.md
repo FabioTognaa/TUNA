@@ -1,4 +1,10 @@
-<img src="design/icon.png" width="96" alt="">
+<p align="center">
+  <img src="design/icon.png" width="96" alt="TUNA logo">
+</p>
+
+<p align="center">
+  <img src="design/screenshot.jpg" width="260" alt="TUNA tuning the fourth string, D">
+</p>
 
 # TUNA
 
